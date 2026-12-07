@@ -1,4 +1,4 @@
-// 첫 화면: 모델과 파라미터 RAG를 직접 바꿔 보면 실제 측정한 정답률이 바뀝니다.
+// SEQUORA Part 3 옆 실험대: 모델과 파라미터 RAG를 직접 바꿔 보면 실제 측정한 정답률이 바뀝니다.
 // 값 6개는 data/projects.ts의 SEQUORA Part 3 차트(테스트셋 46건) 그대로입니다.
 import { useState } from 'react';
 import { sequora } from '../data/projects';

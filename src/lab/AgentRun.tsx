@@ -28,6 +28,7 @@ export function AgentRun() {
   const [step, setStep] = useState(-1); // 현재 path 위치, -1 = 시작 전
   const [waiting, setWaiting] = useState(false);
   const [look, setLook] = useState<Key | null>(null);
+  const [run, setRun] = useState(0); // 같은 버튼을 연달아 눌러도 다시 시작하도록 실행 번호를 둡니다
   const token = useRef<SVGCircleElement>(null);
   const timer = useRef<number>();
   const path = SCENARIOS[si].path;
@@ -48,13 +49,14 @@ export function AgentRun() {
     if (cur && HUMAN[cur]) { setWaiting(true); return; }
     timer.current = window.setTimeout(() => setStep((s) => s + 1), reduceMotion() ? 250 : 750);
     return () => window.clearTimeout(timer.current);
-  }, [step, cur, done]);
+  }, [step, cur, done, run]);
 
   const start = (i: number) => {
     window.clearTimeout(timer.current);
     setSi(i);
     setWaiting(false);
     setStep(0);
+    setRun((r) => r + 1);
     if (token.current) gsap.set(token.current, { attr: center('receive') });
   };
   const human = () => { setWaiting(false); setStep((s) => s + 1); };
@@ -104,7 +106,7 @@ export function AgentRun() {
             <circle ref={token} className="run-tok" pointerEvents="none" r="9" cx={center('receive').x} cy={center('receive').y} opacity={step < 0 ? 0 : 1} />
           </svg>
         </div>
-        <div className="run-side">
+        <div className="run-side" data-lenis-prevent>
           {look && (
             <div className="run-look">
               <button type="button" className="run-x" aria-label="설명 닫기" onClick={() => setLook(null)}>×</button>

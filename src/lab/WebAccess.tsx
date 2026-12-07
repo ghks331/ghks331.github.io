@@ -129,7 +129,7 @@ export function WebAccess() {
           <details className="more">
             <summary>{part2.why.title}</summary>
             <p>{part2.why.desc}</p>
-            <div className="tbl"><CmpTable table={part2.table} /></div>
+            <div className="tbl" data-lenis-prevent><CmpTable table={part2.table} /></div>
           </details>
         </div>
 

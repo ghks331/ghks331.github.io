@@ -30,7 +30,7 @@ nav.nv .nv-cta:hover{background:#2A303A}
 @media (max-width:640px){nav.nv .hide-sm{display:none}}
 
 /* hero */
-.hx{min-height:82vh;display:flex;align-items:flex-end;padding:120px 0 72px}
+.hx{min-height:82vh;min-height:82svh;display:flex;align-items:flex-end;padding:120px 0 72px}
 .hx .wrap{width:100%}
 .hx-name{display:flex;align-items:baseline;gap:14px;font-size:clamp(26px,2.6vw,34px);font-weight:700;letter-spacing:-.03em;line-height:1.2;margin:0 0 28px}
 .hx-name span{font-size:.55em;font-weight:500;letter-spacing:0;color:var(--l-mute)}
@@ -132,7 +132,7 @@ kbd{font:inherit;font-size:12px;font-weight:700;background:var(--hi);color:var(-
 .tp-page figcaption{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px;font-weight:700}
 .tp-page figcaption b{font-size:28px;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
 .tp-screen{display:flex;flex-wrap:wrap;gap:6px;min-height:150px;align-content:flex-start}
-.tp-s{font-size:12.5px;font-weight:600;background:var(--l-panel);border:1px solid var(--l-line);border-radius:7px;padding:6px 9px;transition:outline-color .1s,background .2s,opacity .2s}
+.tp-s{font-size:12.5px;font-weight:600;background:var(--l-panel);border:1px solid var(--l-line);border-radius:7px;padding:6px 9px;transition:background-color .2s,opacity .2s}
 .tp-s.ad{background:#FDECEC;border-color:#F6C9CA}
 .tp-s.group{flex-basis:100%;background:var(--l-panel);border-style:dashed}
 .tp-s.sum{flex-basis:100%;background:var(--sig-soft);color:var(--sig-ink);border-color:#BFC4FF}
@@ -315,3 +315,10 @@ footer.ct{background:var(--l-ink);color:#fff;padding:120px 0 36px;margin-top:120
 .sp-row li+li{margin-top:4px}
 .sp-next{margin:12px 0 0;padding-top:12px;border-top:1px solid var(--l-line);font-size:14px;font-weight:600;color:var(--l-mute)}
 @media (min-width:901px){.two > .pipe{position:sticky;top:96px}}
+/* review fixes */
+.vs-panels,.sp-stack,.rs-notes{grid-template-columns:minmax(0,1fr)}
+.vs-body,.sp-a,.rs-note,.run-log,.run-look{overflow-wrap:anywhere}
+.seg button,nav.nv a{white-space:nowrap}
+.seg{flex-wrap:wrap}
+.blk-h h3{text-wrap:balance}
+@media (max-width:380px){nav.nv{padding-left:14px}nav.nv ul{gap:0;font-size:13px}nav.nv ul a{padding:7px 8px}}

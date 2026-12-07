@@ -57,6 +57,7 @@ export function WebRun() {
   const [hist, setHist] = useState<Key[]>([]);
   const [look, setLook] = useState<Key | null>(null);
   const [failed, setFailed] = useState(false);
+  const [run, setRun] = useState(0); // 같은 버튼을 연달아 눌러도 다시 시작하도록 실행 번호를 둡니다
   const token = useRef<SVGCircleElement>(null);
   const timer = useRef<number>();
   const cur = hist[hist.length - 1] ?? null;
@@ -77,7 +78,7 @@ export function WebRun() {
     if (!next) return;
     timer.current = window.setTimeout(() => setHist((h) => [...h, next]), reduceMotion() ? 250 : 800);
     return () => window.clearTimeout(timer.current);
-  }, [cur, judging, done, si, hist.length]);
+  }, [cur, judging, done, si, hist.length, run]);
 
   const visits: Partial<Record<Key, number>> = {};
   hist.forEach((k) => { visits[k] = (visits[k] ?? 0) + 1; });
@@ -87,6 +88,7 @@ export function WebRun() {
     setSi(i);
     setFailed(false);
     setHist(['router']);
+    setRun((r) => r + 1);
     if (token.current) gsap.set(token.current, { attr: center('router') });
   };
   const judge = (ok: boolean) => {
@@ -151,7 +153,7 @@ export function WebRun() {
             <circle ref={token} className="run-tok" pointerEvents="none" r="9" cx={center('router').x} cy={center('router').y} opacity={cur ? 1 : 0} />
           </svg>
         </div>
-        <div className="run-side">
+        <div className="run-side" data-lenis-prevent>
           {look && (
             <div className="run-look">
               <button type="button" className="run-x" aria-label="설명 닫기" onClick={() => setLook(null)}>×</button>
