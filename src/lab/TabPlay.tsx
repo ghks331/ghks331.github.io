@@ -2,7 +2,7 @@
 // 두 페이지는 개선 방식(묶기·광고 접기·맨 위 요약)을 보여 주는 도식이고, 실제 측정값은 아래 숫자입니다(data/projects.ts).
 import { useEffect, useRef, useState } from 'react';
 
-type Stop = { label: string; kind: 'nav' | 'ad' | 'item' | 'goal' | 'group' | 'skip' };
+type Stop = { label: string; kind: 'nav' | 'ad' | 'item' | 'goal' | 'group' | 'sum' };
 const ORIGINAL: Stop[] = [
   ...['홈', '카테고리', '이벤트', '고객센터', '로그인', '장바구니', '마이페이지', '검색'].map((l) => ({ label: l, kind: 'nav' as const })),
   ...['광고 배너', '광고 배너', '광고 배너', '광고 배너'].map((l) => ({ label: l, kind: 'ad' as const })),
@@ -10,14 +10,14 @@ const ORIGINAL: Stop[] = [
   { label: '찾는 정보', kind: 'goal' },
 ];
 const IMPROVED: Stop[] = [
-  { label: '페이지 요약', kind: 'skip' },
+  { label: '페이지 요약', kind: 'sum' },
   { label: '메뉴 (8개 접힘)', kind: 'group' },
   { label: '광고 (4개 접힘)', kind: 'group' },
   { label: '상품 목록 (8개 접힘)', kind: 'group' },
   { label: '찾는 정보', kind: 'goal' },
 ];
 
-function Page({ name, stops, at }: { name: string; stops: Stop[]; at: number }) {
+function Page({ name, stops, at, note }: { name: string; stops: Stop[]; at: number; note: string }) {
   const reached = at >= stops.length - 1;
   const n = Math.min(at, stops.length - 1);
   return (
@@ -31,6 +31,7 @@ function Page({ name, stops, at }: { name: string; stops: Stop[]; at: number }) 
           <span key={i} className={`tp-s ${s.kind}${i === n && at >= 0 ? ' focus' : ''}${i < n ? ' past' : ''}`}>{s.label}</span>
         ))}
       </div>
+      <p className="tp-legend">{note}</p>
       <p className="tp-state">{reached ? '찾는 정보에 도착' : at < 0 ? '대기' : '이동 중'}</p>
     </figure>
   );
@@ -55,8 +56,8 @@ export function TabPlay() {
         <span className="tp-note">도식이며 실제 페이지가 아닙니다</span>
       </div>
       <div className="tp-pages">
-        <Page name="원래 페이지" stops={ORIGINAL} at={at} />
-        <Page name="개선 페이지" stops={IMPROVED} at={at} />
+        <Page name="원래 페이지" stops={ORIGINAL} at={at} note="메뉴, 광고, 상품을 하나씩 모두 지나갑니다." />
+        <Page name="개선 페이지" stops={IMPROVED} at={at} note="맨 위 페이지 요약을 먼저 듣고, 비슷한 내용은 묶고 광고는 접어 둡니다." />
       </div>
     </div>
   );

@@ -8,6 +8,16 @@ import { WebRun } from './WebRun';
 
 const { head, pipeline, part1, part2, part3 } = webAccess;
 
+// 각 방식을 어떻게 시도했는지. 출처: 포트폴리오/프로젝트/HeartyBridge PDF 4쪽
+// ("DOM 기반 → VLM 화면분석 → YOLO 레이아웃분할 → LLM 단일 HTML 분할 → ML+휴리스틱 하이브리드")
+const HOW: Record<string, string> = {
+  '이미지만 보고 나누기': '화면 캡처를 YOLO 레이아웃 분할 모델에 넣어 영역을 나눴습니다.',
+  'AI에게 화면 사진 주기': 'VLM에 화면 사진을 주고 영역을 나누게 했습니다.',
+  '사람이 직접 지정': '페이지마다 사람이 영역을 직접 정했습니다.',
+  'AI가 코드 통째로 나누기': 'LLM에 HTML 전체를 넣고 영역별로 나누게 했습니다.',
+  '채택 · 모델 + 규칙': '학습한 모델(YOLOv8l-seg)로 화면에서 영역을 찾고, 규칙으로 실제 HTML 코드 범위를 확정했습니다.',
+};
+
 function SplitPick() {
   const rows = part1.table.rows;
   const [sel, setSel] = useState(rows.findIndex((r) => r.pick));
@@ -18,14 +28,15 @@ function SplitPick() {
         {rows.map((row, i) => (
           <button key={row.cells[0]} type="button" role="radio" aria-checked={i === sel}
             className={row.pick ? 'pick' : undefined} onClick={() => setSel(i)}>
-            {row.cells[0]}
+            {row.cells[0].replace('채택 · ', '채택: ')}
           </button>
         ))}
       </div>
       <div className="sp-stack" aria-live="polite">
         {rows.map((row, i) => (
           <p key={row.cells[0]} className={`sp-a${row.pick ? ' pick' : ''}${i === sel ? ' on' : ''}`} aria-hidden={i !== sel}>
-            <b>{row.pick ? '채택한 이유' : '문제'}</b>{row.cells[1]}
+            <span className="sp-l">시도</span>{HOW[row.cells[0]]}
+            <span className="sp-l">{row.pick ? '결과' : '문제'}</span>{row.pick ? row.cells[1].split('. ').slice(1).join('. ') || row.cells[1] : row.cells[1]}
           </p>
         ))}
       </div>
