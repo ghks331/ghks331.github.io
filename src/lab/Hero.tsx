@@ -1,18 +1,17 @@
-// 첫 화면: 이름, 한 문장, 바로 만져 볼 수 있는 실험대
+// 첫 화면: 이름과 한 문장. 바로 아래 프로젝트로 이어집니다.
 import { profile } from '../data/profile';
-import { ScoreLab } from './ScoreLab';
 
 export function Hero() {
   const { hero } = profile;
   return (
     <header className="hx" id="top">
-      <div className="wrap hx-grid">
-        <div className="hx-l">
-          <h1 className="hx-name">{hero.title}<span>{hero.sub}</span></h1>
+      <div className="wrap">
+        <h1 className="hx-name">{hero.title}<span>{hero.sub}</span></h1>
+        <div className="hx-row">
           <p className="hx-line">한 번에 하나만 바꾸고, 점수로 확인합니다.</p>
-          <p className="hx-meta">{hero.lines[0]} · {hero.lines[1]}</p>
+          <p className="hx-meta">{hero.lines[0]}<br />{hero.lines[1]}</p>
         </div>
-        <ScoreLab />
+        <a className="hx-go" href="#sequora">프로젝트 보기 <span aria-hidden="true">↓</span></a>
       </div>
     </header>
   );

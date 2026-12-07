@@ -2,6 +2,7 @@
 import { useState } from 'react';
 import { sequora } from '../data/projects';
 import { AgentRun } from './AgentRun';
+import { ScoreLab } from './ScoreLab';
 
 const { head, part2, part3 } = sequora;
 const [before, after] = part2.chart.groups[0].bars;
@@ -27,6 +28,8 @@ export function Sequora() {
         </div>
         <h3 className="sub-h">직접 돌려 보기</h3>
         <AgentRun />
+        <h3 className="sub-h">모델과 RAG를 바꿔 보기</h3>
+        <ScoreLab />
         <h3 className="sub-h">41%에서 87%까지</h3>
         <ol className="vs" role="list">
           {STEPS.map((s, i) => (
