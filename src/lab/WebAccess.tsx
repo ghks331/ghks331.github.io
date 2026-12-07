@@ -11,7 +11,6 @@ const { head, pipeline, part1, part2, part3 } = webAccess;
 function SplitPick() {
   const rows = part1.table.rows;
   const [sel, setSel] = useState(rows.findIndex((r) => r.pick));
-  const r = rows[sel];
   return (
     <div className="sp">
       <p className="sp-q">{part1.table.caption}</p>
@@ -23,9 +22,13 @@ function SplitPick() {
           </button>
         ))}
       </div>
-      <p className={`sp-a${r.pick ? ' pick' : ''}`} aria-live="polite">
-        <b>{r.pick ? '채택한 이유' : '문제'}</b>{r.cells[1]}
-      </p>
+      <div className="sp-stack" aria-live="polite">
+        {rows.map((row, i) => (
+          <p key={row.cells[0]} className={`sp-a${row.pick ? ' pick' : ''}${i === sel ? ' on' : ''}`} aria-hidden={i !== sel}>
+            <b>{row.pick ? '채택한 이유' : '문제'}</b>{row.cells[1]}
+          </p>
+        ))}
+      </div>
     </div>
   );
 }

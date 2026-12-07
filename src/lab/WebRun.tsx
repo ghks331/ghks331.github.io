@@ -24,7 +24,7 @@ type Edge = { from: Key; to: Key; d: string; label?: { x: number; y: number; tex
 const EDGES: Edge[] = [
   { from: 'router', to: 'list', d: 'M420 72 C420 100,195 100,195 128', label: { x: 300, y: 96, text: 'structure' } },
   { from: 'router', to: 'lec', d: 'M480 72 C480 100,705 100,705 128', label: { x: 600, y: 96, text: 'lec' } },
-  { from: 'router', to: 'end', d: 'M530 46 L880 46 Q895 46 895 61 L895 471 Q895 486 880 486 L842 486', label: { x: 885, y: 262, text: 'none (토큰 1,000 미만)', anchor: 'end' } },
+  { from: 'router', to: 'end', d: 'M530 46 L880 46 Q895 46 895 61 L895 471 Q895 486 880 486 L842 486', label: { x: 712, y: 38, text: 'none (토큰 1,000 미만)' } },
   { from: 'list', to: 'judge1', d: 'M195 182 L195 248' },
   { from: 'judge1', to: 'list', d: 'M115 276 C62 276,62 156,113 156', label: { x: 58, y: 220, text: 'no', anchor: 'end' } },
   { from: 'lec', to: 'judge2', d: 'M705 182 L705 248' },
@@ -49,12 +49,14 @@ const KEYWORD: Record<Key, string> = {
 const node = (k: Key) => NODES.find((n) => n.key === k)!;
 const center = (k: Key) => ({ x: node(k).x + W / 2, y: node(k).y + H / 2 });
 const why = (from: Key, to: Key) => (from === 'end' ? '' : webFlow[from].branches?.find((b) => b.includes(KEYWORD[to])) ?? '');
+const LIMIT = 5; // flows.ts: 재귀 한도 5
 const title = (k: Key) => (k === 'end' ? '종료' : webFlow[k].title);
 
 export function WebRun() {
   const [si, setSi] = useState(-1);
   const [hist, setHist] = useState<Key[]>([]);
   const [look, setLook] = useState<Key | null>(null);
+  const [failed, setFailed] = useState(false);
   const token = useRef<SVGCircleElement>(null);
   const timer = useRef<number>();
   const cur = hist[hist.length - 1] ?? null;
@@ -77,20 +79,28 @@ export function WebRun() {
     return () => window.clearTimeout(timer.current);
   }, [cur, judging, done, si, hist.length]);
 
+  const visits: Partial<Record<Key, number>> = {};
+  hist.forEach((k) => { visits[k] = (visits[k] ?? 0) + 1; });
+
   const start = (i: number) => {
     window.clearTimeout(timer.current);
     setSi(i);
+    setFailed(false);
     setHist(['router']);
     if (token.current) gsap.set(token.current, { attr: center('router') });
   };
   const judge = (ok: boolean) => {
     if (!cur) return;
+    // 같은 Judge에서 5번째 검사까지 불합격이면 더 돌리지 않고 오류로 끝냅니다.
+    if (!ok && (visits[cur] ?? 0) >= LIMIT) {
+      setFailed(true);
+      setHist((h) => [...h, 'end']);
+      return;
+    }
     const next = (ok ? ON_YES : ON_NO)[cur];
     if (next) setHist((h) => [...h, next]);
   };
 
-  const visits: Partial<Record<Key, number>> = {};
-  hist.forEach((k) => { visits[k] = (visits[k] ?? 0) + 1; });
   const used = new Set(hist.slice(1).map((k, i) => `${hist[i]}>${k}`));
   const lastEdge = hist.length > 1 ? `${hist[hist.length - 2]}>${cur}` : '';
 
@@ -123,7 +133,7 @@ export function WebRun() {
             {NODES.map((n) => {
               const kind = JUDGE.includes(n.key) ? 'judge' : AI.includes(n.key) ? 'ai' : 'end';
               return (
-                <g key={n.key} className={`run-n ${kind}${visits[n.key] ? ' seen' : ''}${cur === n.key ? ' cur' : ''}${look === n.key ? ' look' : ''}`}
+                <g key={n.key} className={`run-n ${kind}${visits[n.key] ? ' seen' : ''}${cur === n.key ? ' cur' : ''}${look === n.key ? ' look' : ''}${failed && n.key === 'end' ? ' fail' : ''}`}
                   role="button" tabIndex={0} aria-label={`${n.label} 설명 보기`}
                   onClick={() => setLook(n.key)}
                   onKeyDown={(ev) => { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); setLook(n.key); } }}>
@@ -158,6 +168,7 @@ export function WebRun() {
           {judging && cur && (
             <div className="run-human">
               <p>{webFlow[cur].desc}</p>
+              <p className="run-try">검사 {visits[cur]} / {LIMIT}회{visits[cur] === LIMIT ? '. 이번에도 불합격이면 오류로 끝납니다.' : ''}</p>
               <div className="run-yn">
                 <button type="button" onClick={() => judge(true)} autoFocus>합격 (yes)</button>
                 <button type="button" className="no" onClick={() => judge(false)}>불합격 (no)</button>
@@ -167,12 +178,20 @@ export function WebRun() {
           <ol className="run-log" aria-live="polite">
             {hist.map((k, i) => ({ k, i })).reverse().map(({ k, i }) => (
               <li key={i} className={i === hist.length - 1 ? 'now' : undefined}>
-                {i > 0 && <span className="why">{why(hist[i - 1], k) || (hist[i - 1] === 'router' ? webFlow.router.branches![2] : '')}</span>}
-                <b>{title(k)}</b>
+                {i > 0 && (failed && k === 'end' && i === hist.length - 1
+                  ? <span className="why err">no, 재귀 한도 {LIMIT}회 도달</span>
+                  : <span className="why">{why(hist[i - 1], k) || (hist[i - 1] === 'router' ? webFlow.router.branches![2] : '')}</span>)}
+                <b>{failed && k === 'end' && i === hist.length - 1 ? '종료 (오류)' : title(k)}</b>
               </li>
             ))}
           </ol>
-          {done && <p className="run-done">종료까지 왔습니다. 다른 영역도 넣어 보세요.</p>}
+          {done && failed && (
+            <div className="run-err" role="alert">
+              <b>GraphRecursionError</b>
+              <p>{title(hist[hist.length - 2])}에서 {LIMIT}번 모두 불합격해 변환을 멈췄습니다.</p>
+            </div>
+          )}
+          {done && !failed && <p className="run-done">종료까지 왔습니다. 다른 영역도 넣어 보세요.</p>}
         </div>
       </div>
     </div>

@@ -45,7 +45,10 @@ export function RoleSplit() {
           </div>
         ))}
       </div>
-      <p className="rs-note">{after ? head.desc : `문제: ${why}`}</p>
+      <div className="rs-notes">
+        <p className={`rs-note${after ? ' on' : ''}`} aria-hidden={!after}>{head.desc}</p>
+        <p className={`rs-note${after ? '' : ' on'}`} aria-hidden={after}>문제: {why}</p>
+      </div>
     </div>
   );
 }
