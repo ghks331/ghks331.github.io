@@ -244,20 +244,6 @@ footer.ct{background:var(--l-ink);color:#fff;padding:120px 0 36px;margin-top:120
 @media (prefers-reduced-motion:reduce){.rs-chip{animation:none}}
 
 /* split method pick */
-.sp{background:var(--l-panel);border:1px solid var(--l-line);border-radius:18px;padding:18px 20px}
-.sp-q{margin:0 0 12px;font-weight:700;font-size:15px}
-.sp-chips{display:flex;flex-wrap:wrap;gap:6px}
-.sp-chips button{border:1px solid var(--l-line);background:var(--l-panel);border-radius:999px;padding:8px 13px;font-size:13.5px;font-weight:600;color:var(--l-mute)}
-.sp-chips button:hover{border-color:var(--l-ink);color:var(--l-ink)}
-.sp-chips button[aria-checked="true"]{background:var(--l-ink);border-color:var(--l-ink);color:#fff}
-.sp-chips button.pick[aria-checked="true"]{background:var(--sig);border-color:var(--sig)}
-.sp-stack{display:grid;margin-top:16px}
-.sp-a{grid-area:1/1;visibility:hidden;margin:0;padding:12px 14px;border-radius:12px;background:#FDECEC;font-size:14px;line-height:1.6}
-.sp-a.pick{background:#E4E7FF}
-.sp-l{display:block;font-size:12.5px;font-weight:700;color:var(--l-ink);margin-top:8px}
-.sp-l:first-child{margin-top:0}
-.sp-a .sp-l:nth-of-type(2){color:var(--err)}
-.sp-a.pick .sp-l:nth-of-type(2){color:var(--sig-ink)}
 
 /* details */
 .more{margin-top:16px;background:var(--l-panel);border:1px solid var(--l-line);border-radius:14px;padding:0 18px}
@@ -287,7 +273,6 @@ footer.ct{background:var(--l-ink);color:#fff;padding:120px 0 36px;margin-top:120
 .vs-body p{margin:0 0 4px}
 .vs-body p:last-child{margin:0}
 @media (prefers-reduced-motion:reduce){.vs-body{transition:none}}
-.sp-a.on{visibility:visible}
 .rs-note.on{visibility:visible}
 .run-try{font-size:13px;font-weight:700;color:var(--l-ink)}
 .run-log .why.err{color:var(--err);font-weight:700}
@@ -304,3 +289,29 @@ footer.ct{background:var(--l-ink);color:#fff;padding:120px 0 36px;margin-top:120
 .cr b{font-size:18px;letter-spacing:-.02em}
 .cr p{margin:0;font-size:15px;line-height:1.6;color:var(--l-mute)}
 @media (max-width:760px){.cr li{grid-template-columns:1fr;gap:4px}}
+
+/* split method compare */
+.sp{background:var(--l-panel);border:1px solid var(--l-line);border-radius:18px;padding:24px;align-self:stretch;display:flex;flex-direction:column}
+.sp-q{margin:0 0 8px;font-weight:700;font-size:17px}
+.sp-why{margin:0 0 16px;font-size:14.5px;line-height:1.65;color:var(--l-mute)}
+.sp-chips{display:flex;flex-wrap:wrap;gap:8px}
+.sp-chips button{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--l-line);background:var(--l-panel);border-radius:999px;padding:8px 14px 8px 8px;font-size:14px;font-weight:600;color:var(--l-mute);transition:background-color .2s,border-color .2s,color .2s}
+.sp-chips button:hover{border-color:var(--l-ink);color:var(--l-ink)}
+.sp-n{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--l-soft);font-size:12px;font-weight:700;color:var(--l-ink);font-variant-numeric:tabular-nums}
+.sp-chips button[aria-checked="true"]{background:var(--l-ink);border-color:var(--l-ink);color:var(--l-panel)}
+.sp-chips button.pick[aria-checked="true"]{background:var(--sig);border-color:var(--sig)}
+.sp-chips button[aria-checked="true"] .sp-n{background:var(--l-panel)}
+.sp-stack{display:grid;margin-top:20px;flex:1}
+.sp-a{grid-area:1/1;visibility:hidden;border-radius:14px;background:var(--l-soft);padding:20px}
+.sp-a.on{visibility:visible}
+.sp-a.pick{background:var(--sig-soft)}
+.sp-h{margin:0 0 14px;font-size:13px;font-weight:700;color:var(--l-mute)}
+.sp-row{display:grid;grid-template-columns:48px minmax(0,1fr);gap:12px;padding:12px 0;border-top:1px solid var(--l-line)}
+.sp-l{font-size:14px;font-weight:700;color:var(--l-ink);line-height:1.65}
+.sp-l.bad{color:var(--err)}
+.sp-a.pick .sp-l.bad{color:var(--sig-ink)}
+.sp-row ul{margin:0;padding:0;list-style:none}
+.sp-row li{font-size:15px;line-height:1.65}
+.sp-row li+li{margin-top:4px}
+.sp-next{margin:12px 0 0;padding-top:12px;border-top:1px solid var(--l-line);font-size:14px;font-weight:600;color:var(--l-mute)}
+@media (min-width:901px){.two > .pipe{position:sticky;top:96px}}
