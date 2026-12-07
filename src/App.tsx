@@ -1,8 +1,10 @@
-// 화면 조각(컴포넌트)을 위에서 아래 순서대로 조립합니다.
-import { About } from './components/About';
-import { Contact, Footer, Hero, Nav } from './components/Layout';
-import { Others } from './components/Others';
-import { ProjectIndex, SequoraProject, WebAccessProject } from './components/Projects';
+// 화면 조각을 위에서 아래 순서대로 조립합니다. 각 장면은 lab/ 폴더에 있습니다.
+import { Career } from './lab/Career';
+import { Hero } from './lab/Hero';
+import { Others } from './lab/Others';
+import { Sequora } from './lab/Sequora';
+import { Contact, Nav } from './lab/Shell';
+import { WebAccess } from './lab/WebAccess';
 
 export default function App() {
   return (
@@ -11,14 +13,12 @@ export default function App() {
       <Nav />
       <main id="main" tabIndex={-1}>
         <Hero />
-        <About />
-        <ProjectIndex />
-        <SequoraProject />
-        <WebAccessProject />
+        <Sequora />
+        <WebAccess />
+        <Career />
         <Others />
       </main>
       <Contact />
-      <Footer />
     </>
   );
 }

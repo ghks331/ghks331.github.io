@@ -16,10 +16,10 @@ interface GraphNode {
   y: number;
 }
 
-const W = 112;
-const H = 50;
+export const W = 112;
+export const H = 50;
 
-const NODES: GraphNode[] = [
+export const NODES: GraphNode[] = [
   { key: 'receive', label: '요청 접수', code: 'receive', kind: 'normal', x: 50, y: 150 },
   { key: 'interpret', label: '요청 해석', code: 'interpret', kind: 'ai', x: 182, y: 150 },
   { key: 'lookup', label: '데이터 조회', code: 'lookup', kind: 'normal', x: 314, y: 150 },
@@ -40,7 +40,7 @@ const KIND_LABEL: Record<Kind, string> = { normal: '', ai: ' (AI)', wait: ' (사
 type Anchor = 'start' | 'middle' | 'end';
 
 /** 화살표(edge). both가 true면 양쪽 화살표, label이 있으면 화살표 바로 뒤에 글자를 그립니다. */
-const EDGES: { d: string; both?: boolean; label?: { x: number; y: number; anchor: Anchor; text: string } }[] = [
+export const EDGES: { d: string; both?: boolean; label?: { x: number; y: number; anchor: Anchor; text: string } }[] = [
   { d: 'M29 175 L50 175' },
   { d: 'M162 175 L182 175' },
   { d: 'M294 175 L314 175' },
