@@ -68,7 +68,7 @@ export function AgentRun() {
       <div className="run-ctl" role="group" aria-label="요청 종류 고르기">
         {SCENARIOS.map((s, i) => (
           <button key={s.name} type="button" className={i === si && step >= 0 ? 'on' : undefined} onClick={() => start(i)}>
-            <span className="run-play" aria-hidden="true">▶</span>{s.name}
+            {s.name}
           </button>
         ))}
       </div>

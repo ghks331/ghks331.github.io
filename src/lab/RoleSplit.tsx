@@ -27,8 +27,8 @@ export function RoleSplit() {
     <div className="rs">
       <div className="rs-top">
         <div className="seg" role="radiogroup" aria-label="구조">
-          <button type="button" role="radio" aria-checked={!after} onClick={() => setAfter(false)}>v1–v17 · 지시문에 규칙 추가</button>
-          <button type="button" role="radio" aria-checked={after} onClick={() => setAfter(true)}>{last.ver} · {last.title}</button>
+          <button type="button" role="radio" aria-checked={!after} onClick={() => setAfter(false)}>v1–v17: 지시문에 규칙 추가</button>
+          <button type="button" role="radio" aria-checked={after} onClick={() => setAfter(true)}>{last.ver}: {last.title}</button>
         </div>
       </div>
       <div className="rs-lanes" aria-live="polite">

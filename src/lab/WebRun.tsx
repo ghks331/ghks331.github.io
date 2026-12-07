@@ -24,7 +24,7 @@ type Edge = { from: Key; to: Key; d: string; label?: { x: number; y: number; tex
 const EDGES: Edge[] = [
   { from: 'router', to: 'list', d: 'M420 72 C420 100,195 100,195 128', label: { x: 300, y: 96, text: 'structure' } },
   { from: 'router', to: 'lec', d: 'M480 72 C480 100,705 100,705 128', label: { x: 600, y: 96, text: 'lec' } },
-  { from: 'router', to: 'end', d: 'M530 46 L880 46 Q895 46 895 61 L895 471 Q895 486 880 486 L842 486', label: { x: 885, y: 262, text: 'none · 토큰 1,000 미만', anchor: 'end' } },
+  { from: 'router', to: 'end', d: 'M530 46 L880 46 Q895 46 895 61 L895 471 Q895 486 880 486 L842 486', label: { x: 885, y: 262, text: 'none (토큰 1,000 미만)', anchor: 'end' } },
   { from: 'list', to: 'judge1', d: 'M195 182 L195 248' },
   { from: 'judge1', to: 'list', d: 'M115 276 C62 276,62 156,113 156', label: { x: 58, y: 220, text: 'no', anchor: 'end' } },
   { from: 'lec', to: 'judge2', d: 'M705 182 L705 248' },
@@ -99,7 +99,7 @@ export function WebRun() {
       <div className="run-ctl" role="group" aria-label="변환할 영역 고르기">
         {SCENARIOS.map((s, i) => (
           <button key={s.name} type="button" className={i === si ? 'on' : undefined} onClick={() => start(i)}>
-            <span className="run-play" aria-hidden="true">▶</span>{s.name}
+            {s.name}
           </button>
         ))}
       </div>

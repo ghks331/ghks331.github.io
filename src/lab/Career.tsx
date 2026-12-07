@@ -34,8 +34,8 @@ export function Career() {
           </ol>
         </div>
         <div className="kit">
-          <div><h3>다뤄 본 기술</h3><p>{skills.join(' · ')}</p></div>
-          <div><h3>자격증</h3><p>{certificates.join(' · ')}</p></div>
+          <div><h3>다뤄 본 기술</h3><ul className="kit-l">{skills.map((s) => <li key={s}>{s}</li>)}</ul></div>
+          <div><h3>자격증</h3><ul className="kit-l">{certificates.map((s) => <li key={s}>{s}</li>)}</ul></div>
         </div>
       </div>
     </section>

@@ -18,7 +18,7 @@ export function Sequora() {
             <p className="sec-line">{head.lead.statement}</p>
             <dl className="meta-l">
               {head.meta.map((m) => (
-                <div key={m.label}><dt>{m.label}</dt><dd>{m.value}</dd></div>
+                <div key={m.label}><dt>{m.label}</dt><dd>{m.value.replace(/ · /g, ', ')}</dd></div>
               ))}
             </dl>
           </div>

@@ -25,7 +25,7 @@ export function ScoreLab() {
     <div className="lab" role="group" aria-labelledby="lab-t">
       <div className="lab-top">
         <p className="lab-t" id="lab-t">SEQUORA 정답률 실험대</p>
-        <p className="lab-src">테스트셋 46건 · 실제 측정값</p>
+        <p className="lab-src">테스트셋 46건의 실제 측정값</p>
       </div>
       <div className="lab-ctl">
         <div className="seg" role="radiogroup" aria-label="모델">
@@ -54,7 +54,7 @@ export function ScoreLab() {
         <b style={{ width: `${shown}%` }} />
       </div>
       <p className="lab-note">
-        {m.final ? (rag ? '최종으로 고른 조합입니다.' : '파라미터 RAG를 켜 보세요.') : `RAG 전 ${m.off}% · 후 ${m.on}% · 최종 모델은 9B`}
+        {m.final ? (rag ? '최종으로 고른 조합입니다.' : '파라미터 RAG를 켜 보세요.') : `RAG 전 ${m.off}%, 후 ${m.on}%. 최종 모델은 9B입니다.`}
       </p>
     </div>
   );
