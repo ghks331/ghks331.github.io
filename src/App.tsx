@@ -4,7 +4,7 @@ import { Hero } from './lab/Hero';
 import { Others } from './lab/Others';
 import { Sequora } from './lab/Sequora';
 import { Contact, Nav } from './lab/Shell';
-import { WebAccess } from './lab/TabPlay';
+import { WebAccess } from './lab/WebAccess';
 
 export default function App() {
   return (

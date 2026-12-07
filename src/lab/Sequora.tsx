@@ -1,18 +1,13 @@
-// SEQUORA: 한 문장 소개 → 에이전트 직접 돌려 보기 → 41%→87%까지의 버전 기록(눌러서 펼침)
-import { useState } from 'react';
+// SEQUORA: 소개 → 에이전트 직접 돌려 보기 → 지시문 개선 단계 → LLM·코드 역할 분리 → RAG 개선 + 실험대
 import { sequora } from '../data/projects';
 import { AgentRun } from './AgentRun';
+import { RoleSplit } from './RoleSplit';
 import { ScoreLab } from './ScoreLab';
+import { StepStrip, fromSteps } from './StepStrip';
 
-const { head, part2, part3 } = sequora;
-const [before, after] = part2.chart.groups[0].bars;
-const STEPS = [
-  ...part2.steps.map((s) => ({ tag: s.ver ?? '', title: s.title, lines: s.lines.map((l) => (l.label ? `${l.label}: ${l.text}` : l.text)), state: s.lines.some((l) => l.label === '막힌 점') ? 'blocked' : 'ok' })),
-  { tag: `${before.value} → ${after.value}`, title: part3.head.title, lines: [part3.head.desc, `${part2.chart.caption}: ${before.label} ${before.value}, ${after.label} ${after.value}`], state: 'win' },
-];
+const { head, part1, part2, part3 } = sequora;
 
 export function Sequora() {
-  const [open, setOpen] = useState(STEPS.length - 2);
   return (
     <section className="sec" id="sequora" aria-labelledby="sq-t">
       <div className="wrap">
@@ -21,31 +16,49 @@ export function Sequora() {
           <div>
             <h2 id="sq-t">{head.title}</h2>
             <p className="sec-line">{head.lead.statement}</p>
-            <ul className="tags">
-              {head.meta.slice(0, 2).map((m) => <li key={m.label}>{m.value}</li>)}
-            </ul>
+            <dl className="meta-l">
+              {head.meta.map((m) => (
+                <div key={m.label}><dt>{m.label}</dt><dd>{m.value}</dd></div>
+              ))}
+            </dl>
           </div>
         </div>
-        <h3 className="sub-h">직접 돌려 보기</h3>
-        <AgentRun />
-        <h3 className="sub-h">모델과 RAG를 바꿔 보기</h3>
-        <ScoreLab />
-        <h3 className="sub-h">41%에서 87%까지</h3>
-        <ol className="vs" role="list">
-          {STEPS.map((s, i) => (
-            <li key={s.title} className={`${s.state}${i === open ? ' open' : ''}`}>
-              <button type="button" aria-expanded={i === open} onClick={() => setOpen(i === open ? -1 : i)}>
-                <span className="vs-tag">{s.tag}</span>
-                <span className="vs-title">{s.title}</span>
-              </button>
-              {i === open && (
-                <div className="vs-body">
-                  {s.lines.map((l) => <p key={l}>{l}</p>)}
-                </div>
-              )}
-            </li>
-          ))}
-        </ol>
+
+        <div className="blk">
+          <div className="blk-h">
+            <p className="blk-k">{part1.head.no}</p>
+            <h3>{part1.head.title}</h3>
+            <p>{part1.head.desc}</p>
+          </div>
+          <AgentRun />
+          <ul className="pts">
+            {part1.items.map((it) => <li key={it.title}><b>{it.title}</b>{it.desc}</li>)}
+          </ul>
+        </div>
+
+        <div className="blk">
+          <div className="blk-h">
+            <p className="blk-k">{part2.head.no}</p>
+            <h3>{part2.head.title}</h3>
+            <p>단계를 누르면 무엇을 시도했고 어디서 막혔는지 나옵니다.</p>
+          </div>
+          <StepStrip items={fromSteps(part2.steps)} initial={part2.steps.length - 1} />
+          <h4 className="sub-h">LLM과 코드가 나눠 맡은 일</h4>
+          <RoleSplit />
+        </div>
+
+        <div className="blk">
+          <div className="blk-h">
+            <p className="blk-k">{part3.head.no}</p>
+            <h3>{part3.head.title}</h3>
+            <p>{part3.head.desc}</p>
+          </div>
+          <div className="two">
+            <StepStrip items={fromSteps(part3.steps)} cols={1} initial={0} />
+            <ScoreLab />
+          </div>
+          <p className="fine">{part3.extra.desc}</p>
+        </div>
       </div>
     </section>
   );

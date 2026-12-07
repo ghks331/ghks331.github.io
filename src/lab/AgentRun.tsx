@@ -27,6 +27,7 @@ export function AgentRun() {
   const [si, setSi] = useState(0);
   const [step, setStep] = useState(-1); // 현재 path 위치, -1 = 시작 전
   const [waiting, setWaiting] = useState(false);
+  const [look, setLook] = useState<Key | null>(null);
   const token = useRef<SVGCircleElement>(null);
   const timer = useRef<number>();
   const path = SCENARIOS[si].path;
@@ -73,7 +74,7 @@ export function AgentRun() {
       </div>
       <div className="run-stage">
         <div className="run-graph">
-          <svg viewBox="0 0 1260 430" aria-hidden="true">
+          <svg viewBox="0 0 1260 430" role="group" aria-label="SEQUORA 처리 흐름. 노드를 누르면 설명이 나옵니다.">
             <defs>
               <marker id="ra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
                 <path d="M0 0 L10 5 L0 10 z" className="run-ah" />
@@ -86,7 +87,10 @@ export function AgentRun() {
               </g>
             ))}
             {NODES.map((n) => (
-              <g key={n.key} className={`run-n ${n.kind}${visits[n.key] ? ' seen' : ''}${cur === n.key ? ' cur' : ''}`}>
+              <g key={n.key} className={`run-n ${n.kind}${visits[n.key] ? ' seen' : ''}${cur === n.key ? ' cur' : ''}${look === n.key ? ' look' : ''}`}
+                role="button" tabIndex={0} aria-label={`${n.label} 설명 보기`}
+                onClick={() => setLook(n.key as Key)}
+                onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setLook(n.key as Key); } }}>
                 <rect x={n.x} y={n.y} width={W} height={H} rx="8" />
                 <text x={n.x + W / 2} y={n.y + H / 2 + 5} textAnchor="middle">{n.label}</text>
                 {visits[n.key] > 1 && (
@@ -97,11 +101,20 @@ export function AgentRun() {
                 )}
               </g>
             ))}
-            <circle ref={token} className="run-tok" r="9" cx={center('receive').x} cy={center('receive').y} opacity={step < 0 ? 0 : 1} />
+            <circle ref={token} className="run-tok" pointerEvents="none" r="9" cx={center('receive').x} cy={center('receive').y} opacity={step < 0 ? 0 : 1} />
           </svg>
         </div>
         <div className="run-side">
-          {step < 0 && <p className="run-empty">위에서 요청 종류를 고르면 에이전트가 움직입니다.</p>}
+          {look && (
+            <div className="run-look">
+              <button type="button" className="run-x" aria-label="설명 닫기" onClick={() => setLook(null)}>×</button>
+              <b>{sequoraFlow[look].title}</b>
+              <p>{sequoraFlow[look].desc}</p>
+              {sequoraFlow[look].branches && <ul>{sequoraFlow[look].branches!.map((b) => <li key={b}>{b}</li>)}</ul>}
+              {sequoraFlow[look].note && <p className="fine">{sequoraFlow[look].note}</p>}
+            </div>
+          )}
+          {step < 0 && !look && <p className="run-empty">위에서 요청 종류를 고르면 에이전트가 움직입니다. 노드를 누르면 그 단계를 어떻게 만들었는지 볼 수 있습니다.</p>}
           {waiting && cur && (
             <div className="run-human">
               <p>{sequoraFlow[cur].desc}</p>
