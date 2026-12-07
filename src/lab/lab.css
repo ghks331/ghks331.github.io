@@ -149,19 +149,10 @@ kbd{font:inherit;font-size:12px;font-weight:700;background:var(--hi);color:var(-
 .wa-sub{margin:0;font-size:13px;color:var(--l-mute)}
 
 /* career: 연도 칸 */
-.yg{margin-top:8px}
-.yg-years,.yg-items{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));column-gap:12px}
-.yg-years span{font-size:13px;font-weight:700;color:var(--l-mute);padding:0 0 10px;border-bottom:1.5px solid var(--l-ink);font-variant-numeric:tabular-nums}
-.yg-items{list-style:none;margin:12px 0 0;padding:0;row-gap:12px;grid-auto-flow:row dense}
-.yg-items li{background:var(--l-panel);border:1px solid var(--l-line);border-radius:16px;padding:18px 20px;transition:border-color .2s,transform .2s}
-.yg-items li:hover{border-color:var(--l-ink);transform:translateY(-2px)}
-.cr-when{display:block;font-size:13px;font-weight:600;color:var(--sig);font-variant-numeric:tabular-nums}
-.yg-items b{display:block;font-size:18px;letter-spacing:-.02em;margin:6px 0 4px}
-.yg-items p{margin:0;font-size:14px;line-height:1.6;color:var(--l-mute)}
 .kit{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:40px}
 .kit h3{font-size:13px;color:var(--l-mute);margin:0 0 6px}
 .kit p{margin:0;font-size:15px;line-height:1.7}
-@media (max-width:760px){.yg-years{display:none}.yg-items{grid-template-columns:1fr}.yg-items li{grid-column:auto!important}.kit{grid-template-columns:1fr}}
+@media (max-width:760px){.kit{grid-template-columns:1fr}}
 
 /* others */
 .ot{list-style:none;margin:24px 0 0;padding:0;border-top:1.5px solid var(--l-ink)}
@@ -302,3 +293,11 @@ footer.ct{background:var(--l-ink);color:#fff;padding:120px 0 36px;margin-top:120
 .run-err{margin-top:12px;border:1.5px solid var(--err);border-radius:12px;padding:12px 14px;background:#FDECEC}
 .run-err b{display:block;color:var(--err);font-size:14px;margin-bottom:4px}
 .run-err p{margin:0;font-size:13.5px;line-height:1.6}
+
+/* career list */
+.cr{list-style:none;margin:8px 0 0;padding:0;border-top:1.5px solid var(--l-ink)}
+.cr li{display:grid;grid-template-columns:200px minmax(0,1fr) minmax(0,1.4fr);gap:8px 32px;align-items:baseline;padding:20px 0;border-bottom:1px solid var(--l-line)}
+.cr-when{font-size:15px;color:var(--l-mute);font-variant-numeric:tabular-nums}
+.cr b{font-size:18px;letter-spacing:-.02em}
+.cr p{margin:0;font-size:15px;line-height:1.6;color:var(--l-mute)}
+@media (max-width:760px){.cr li{grid-template-columns:1fr;gap:4px}}
